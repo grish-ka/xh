@@ -1,0 +1,42 @@
+# This file specifies the build system requirements (PEP 518)
+# and project metadata (PEP 621).
+[build-system]
+# We're still using setuptools as the backend, but we declare it here.
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# This section replaces most of setup.py
+[project]
+name = "xh-shell"
+version = "0.1.0"
+authors = [
+  { name="grish-ka"},
+]
+description = "A simple, custom-built terminal shell in Python."
+# This reads the README file, just like setup.py did
+readme = "README.md"
+requires-python = ">=3.6"
+license = { text = "LICENSE" } # Or use { file = "LICENSE.txt" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+# This section replaces 'entry_points'
+[project.scripts]
+# This creates the 'xh' command that runs 'xh_shell:main'
+# We update this to point to the 'main' function inside the 'shell.py'
+# file, which is *inside* the 'xh' package.
+xh = "xh:main"
+
+# This section replaces 'url'
+[project.urls]
+"Homepage" = "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME"
+
+# This part is specific to setuptools and replaces 'py_modules'
+# We remove the 'py-modules' key and tell setuptools to
+# find packages in the 'src' directory.
+[tool.setuptools.packages.find]
+where = ["src"]
+
