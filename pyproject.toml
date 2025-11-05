@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 # This section replaces most of setup.py
 [project]
 name = "xh-shell"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
   { name="grish-ka"},
 ]
@@ -32,7 +32,7 @@ xh = "xh:main"
 
 # This section replaces 'url'
 [project.urls]
-"Homepage" = "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME"
+"Homepage" = "https://github.com/grish-ka/xh"
 
 # This part is specific to setuptools and replaces 'py_modules'
 # We remove the 'py-modules' key and tell setuptools to
